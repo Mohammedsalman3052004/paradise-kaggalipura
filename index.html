@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paradise Kaggalipura</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b091c'/%3E%3Cg fill='none' stroke='%23f4f1ea' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 17 16 6l11 11'/%3E%3Cpath d='M5 22h22'/%3E%3Cpath d='M10 27h12'/%3E%3Ccircle cx='16' cy='15.5' r='1.4'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="description" content="Paradise, eighty bespoke private residences on four acres of car-free ground at Kaggalipura, Kanakapura Road, Bengaluru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,600&amp;family=Oranienbaum&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>  
+<body>
+
+  <!-- ============ Custom Cursor & Top Progress Hairline ============ -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============ Floating Architectural Header ============ -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="Paradise, back to top">
+      <span class="brand-crest">  
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><path id="ringp" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"></path></defs>
+          <text><textPath href="#ringp" textLength="252">Paradise · Kaggalipura · Bengaluru ·</textPath></text>
+        </svg>
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 17 16 6l11 11"></path>
+          <path d="M5 22h22"></path>
+          <path d="M10 27h12"></path>
+          <circle cx="16" cy="15.5" r="1.4"></circle>
+        </svg>
+      </span>
+      <span class="brand-meta">
+        <b>Paradise</b>
+        <span>Kaggalipura · Bengaluru</span>
+      </span>
+    </a>
+
+    <nav class="nav-pill l1" aria-label="Sections">
+      <a href="#residences">Select a residence</a>
+      <a class="hide-m" href="#location">Location</a>
+      <a class="hide-m" href="#amenities">Amenities</a>
+      <a class="hide-m" href="#masterplan">Masterplan</a>
+      <a class="hide-m" href="#on-site">On site</a>
+    </nav>
+
+    <div class="chap-readout l1" aria-hidden="true">
+      <span id="chap-num">01</span>
+      <span class="sep"></span>
+      <span id="spn">00%</span>
+    </div>
+  </header>
+
+  <!-- ============ Split-Curtain Preloader ============ -->
+  <div class="pre" aria-hidden="true">
+    <div class="pre-curtain top"></div>
+    <div class="pre-curtain bot"></div>
+    <div class="pre-center">
+      <svg class="mark" viewBox="0 0 32 32">
+        <path d="M5 17 16 6l11 11"></path>
+        <path d="M5 22h22"></path>
+        <path d="M10 27h12"></path>
+        <circle cx="16" cy="15.5" r="1.4"></circle>
+      </svg>
+      <h2 class="d ctr">Paradise<span class="sc">Kaggalipura</span></h2>
+      <div class="pre-bar"><i></i></div>
+      <p class="l1 ctr">Bespoke private residences · <span class="pre-num" id="prn">00</span></p>
+    </div>
+  </div>
+
+  <!-- ============ 1. Asymmetric Split -> Full-Bleed Hero ============ -->
+  <section class="hero-wrap" id="top" data-ui="dark" data-chap="01">
+    <div class="hero-stage">
+      <div class="hero-left">
+        <div class="hero-kicker l1">Bespoke private residences · Kanakapura Road, Bengaluru</div>
+        <div class="hero-title">
+          <h1 class="d h1" data-split="">Paradise<span class="sc">Kaggalipura</span></h1>
+          <div class="hero-pair d h6">
+            <span>Between</span>
+            <span class="dash"></span>
+            <span>Earth and sky</span>
+          </div>
+        </div>
+        <div class="hero-scroll-cue l1">
+          <span class="dot-pulse"></span>
+          <span>Scroll</span>
+        </div>
+      </div>
+
+      <div class="hero-portal" data-cursor="Scroll">
+        <img class="cover a" src="images/hero-street.jpg" alt="Paradise seen from the street, with the clubhouse canopy at the entrance">
+        <img class="cover b" src="images/hero-facade.jpg" alt="Gabled Sky homes stacked above Earth homes at Paradise">
+        <span class="hero-badge l1">01 · Four acres, held at eighty</span>
+      </div>
+
+      <div class="hero-overlay-copy" aria-hidden="true">
+        <div class="inner d h4">
+          <span class="ov-l">Between</span>
+          <span class="rule"></span>
+          <span class="ov-r">Earth and sky</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. Three Reasons — Sticky Index + Scrolling Visual Chapters ============ -->
+  <section class="reasons-sec" id="reasons" data-ui="dark" data-chap="02" aria-label="Three reasons to choose Paradise">
+    <div class="reasons-head">
+      <div>
+        <span class="l1" style="display:block;margin-bottom:.6rem;">02 · Philosophy</span>
+        <h2 class="d h4" data-split="">Three reasons to choose Paradise</h2>
+      </div>
+      <div class="mark-pair">
+        <span class="l1">Earth</span>
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 17 16 6l11 11"></path>
+          <path d="M5 22h22"></path>
+          <path d="M10 27h12"></path>
+          <circle cx="16" cy="15.5" r="1.4"></circle>
+        </svg>
+        <span class="l1">Sky</span>
+      </div>
+      <p class="l1 intro-note" data-fade="">Eighty homes. One ground.<br>An idea this neighbourhood hasn’t quite seen before.</p>
+    </div>
+
+    <div class="reasons-grid">
+      <div class="reasons-sticky">
+        <div class="reasons-nav" role="tablist" aria-label="Reasons">
+          <button type="button" class="r-nav-btn on" role="tab" aria-selected="true" data-reason="0">
+            <span class="l1 num">01</span>
+            <span class="d h4">Car-free ground</span>
+          </button>
+          <button type="button" class="r-nav-btn" role="tab" aria-selected="false" data-reason="1">
+            <span class="l1 num">02</span>
+            <span class="d h4">Held at eighty</span>
+          </button>
+          <button type="button" class="r-nav-btn" role="tab" aria-selected="false" data-reason="2">
+            <span class="l1 num">03</span>
+            <span class="d h4">Earth and sky</span>
+          </button>
+        </div>
+
+        <div class="r-desc-box">
+          <p class="p1 on">Every car descends into the basement at the archway and stays there. No road crosses the residential ground. The lawn is the street. The courtyard is the road.</p>
+          <p class="p1">Eighty homes on four acres, and no more, ever. Twenty families per acre. Every shared thing here is divided among eighty families, not eight hundred.</p>
+          <p class="p1">Two whole houses in the space of one, each with its own threshold and its own horizon. Earth homes keep a private garden and deck. Sky homes rise to balconies and a sky terrace.</p>
+        </div>
+      </div>
+
+      <div class="reasons-cards">
+        <figure class="r-card" data-rcard="0">
+          <div class="r-img-wrap">
+            <img class="cover" src="images/b-carfree.jpg" alt="The central lawn seen from above, ringed by homes with no road crossing it">
+          </div>
+          <figcaption class="l1">01 · Car-free ground</figcaption>
+        </figure>
+        <figure class="r-card" data-rcard="1">
+          <div class="r-img-wrap">
+            <img class="cover" src="images/b-eighty.jpg" alt="The courtyard at dusk, every home facing the same shared green">
+          </div>
+          <figcaption class="l1">02 · Held at eighty</figcaption>
+        </figure>
+        <figure class="r-card" data-rcard="2">
+          <div class="r-img-wrap">
+            <img class="cover" src="images/b-pair.jpg" alt="A gabled Sky home rising above an Earth home">
+          </div>
+          <figcaption class="l1">03 · Earth and sky</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. Quote Interlude ============ -->
+  <section class="quote-sec on-dark" data-ui="light" data-chap="03">
+    <img class="cover" src="images/court-wide.jpg" alt="The shared lawn at Paradise with homes on two sides in evening light">
+    <blockquote class="quote-card">
+      <svg class="quote-border" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="99" height="99" pathLength="1"></rect>
+      </svg>
+      <span class="qm" aria-hidden="true">“</span>
+      <p class="d h4" data-split="">So that a parent never has to wonder where a car might come from</p>
+      <footer class="l1" data-fade="">The ground, returned · <span class="reg">Four acres kept for people</span></footer>
+    </blockquote>
+  </section>
+
+  <!-- ============ 4A. Location Editorial Spread ============ -->
+  <section class="loc-intro" id="location" data-ui="dark" data-chap="04" aria-label="Location">
+    <div class="loc-concept">
+      <div class="lead-col">
+        <span class="l1">The concept</span>
+        <span class="vline"></span>
+      </div>
+      <div class="statement">
+        <h2 class="d h3" data-split="">Paradise is eighty private residences on four acres of car-free ground, off Kanakapura Road in South Bengaluru</h2>
+        <p class="p1" data-fade="">Not flats. Not row villas. Houses stacked over houses, each with its own front door, its own private piece of earth or sky.</p>
+      </div>
+    </div>
+
+    <div class="loc-split">
+      <figure class="loc-photo">
+        <img class="cover" src="images/walk-tall.jpg" alt="A landscaped walk between two wings of homes, with a bridge overhead">
+      </figure>
+      <div class="loc-copy">
+        <span class="c1">Bengaluru</span>
+        <h2 class="d h2" data-split=""><span>Off</span><span>Kanakapura</span><span>Road</span></h2>
+        <h3 class="d h5" data-fade="">Close to the city. Closer to calm.</h3>
+        <p class="p1" data-fade="">Paradise sits just off Kanakapura Road, with immediate access to NICE Road, the proposed peripheral corridor and one of Bengaluru’s strongest spiritual and wellness clusters. Forest, lakes and low-rise land on the greenest side of the city.</p>
+        <a class="round l1" href="#residences" data-cursor="Explore"><span>View the residences</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4B. Location Pinned Horizontal Route ============ -->
+  <section class="loc-hz on-dark" id="location-route" data-ui="light" data-chap="04" aria-label="Distances from Paradise">
+    <div class="loc-hz-inner">
+      <div class="loc-hz-head">
+        <h3 class="d h4">Not away from Bengaluru <span class="sc">just</span> Far enough</h3>
+        <span class="l1" style="opacity:.7">Connectivity · South Bengaluru</span>
+      </div>
+
+      <div class="route-viewport">
+        <div class="route-track">
+          <svg class="route-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M20 75 C160 15, 240 110, 380 55 C520 5, 640 115, 780 60 C920 10, 1040 105, 1180 50"></path>
+          </svg>
+          <article class="route-card">
+            <span class="rc-wm d" aria-hidden="true">01</span>
+            <div class="idx l1"><span class="rc-stop"><i class="rc-pulse" aria-hidden="true"></i>Stop 01</span><span class="rc-arrow" aria-hidden="true">→</span></div>
+            <div class="dist d">0.5 km</div>
+            <div class="rc-foot"><p class="l1">Kanakapura Main Road</p><span class="rc-line" aria-hidden="true"></span></div>
+          </article>
+          <article class="route-card">
+            <span class="rc-wm d" aria-hidden="true">02</span>
+            <div class="idx l1"><span class="rc-stop"><i class="rc-pulse" aria-hidden="true"></i>Stop 02</span><span class="rc-arrow" aria-hidden="true">→</span></div>
+            <div class="dist d">1.2 km</div>
+            <div class="rc-foot"><p class="l1">St. John’s Medical College</p><span class="rc-line" aria-hidden="true"></span></div>
+          </article>
+          <article class="route-card">
+            <span class="rc-wm d" aria-hidden="true">03</span>
+            <div class="idx l1"><span class="rc-stop"><i class="rc-pulse" aria-hidden="true"></i>Stop 03</span><span class="rc-arrow" aria-hidden="true">→</span></div>
+            <div class="dist d">2.9 km</div>
+            <div class="rc-foot"><p class="l1">Dayananda Sagar Academy</p><span class="rc-line" aria-hidden="true"></span></div>
+          </article>
+          <article class="route-card">
+            <span class="rc-wm d" aria-hidden="true">04</span>
+            <div class="idx l1"><span class="rc-stop"><i class="rc-pulse" aria-hidden="true"></i>Stop 04</span><span class="rc-arrow" aria-hidden="true">→</span></div>
+            <div class="dist d">5 km</div>
+            <div class="rc-foot"><p class="l1">Art of Living</p><span class="rc-line" aria-hidden="true"></span></div>
+          </article>
+          <article class="route-card">
+            <span class="rc-wm d" aria-hidden="true">05</span>
+            <div class="idx l1"><span class="rc-stop"><i class="rc-pulse" aria-hidden="true"></i>Stop 05</span><span class="rc-arrow" aria-hidden="true">→</span></div>
+            <div class="dist d">6 km</div>
+            <div class="rc-foot"><p class="l1">NICE Road</p><span class="rc-line" aria-hidden="true"></span></div>
+          </article>
+          <article class="route-card">
+            <span class="rc-wm d" aria-hidden="true">06</span>
+            <div class="idx l1"><span class="rc-stop"><i class="rc-pulse" aria-hidden="true"></i>Stop 06</span><span class="rc-arrow" aria-hidden="true">→</span></div>
+            <div class="dist d">8.3 km</div>
+            <div class="rc-foot"><p class="l1">Silk Institute Metro</p><span class="rc-line" aria-hidden="true"></span></div>
+          </article>
+        </div>
+      </div>
+
+      <p class="hz-note">Distances are indicative and will vary with route, time and mode of transport.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. Aerial Sanctuary — Expanding Cinema Frame ============ -->
+  <section class="aerial-sec on-dark" data-ui="light" data-chap="05">
+    <div class="aerial-frame">
+      <div class="media-layer">
+        <img class="cover video-fallback" src="images/road-poster.jpg" alt="" aria-hidden="true">
+        <video class="cover" muted="" loop="" playsinline="" preload="none" poster="images/road-poster.jpg" data-d="media/road-1080.mp4" data-m="media/road-720.mp4" aria-label="Drone footage flying in from Kanakapura Road towards the Paradise site, with palm groves and hills beyond"></video>
+      </div>
+      <div class="aerial-copy">
+        <span class="c1">Kaggalipura</span>
+        <h2 class="d h3 ctr" data-split="">All of it held in one of Bengaluru’s last quiet corners</h2>
+      </div>
+      <p class="aerial-cap l1">The site, seen from above Kanakapura Road · December 2026</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. Residences — Interactive Split-Focus Comparison ============ -->
+  <section class="res-sec" id="residences" data-ui="dark" data-chap="06" aria-label="Residences">
+    <div class="res-header">
+      <div>
+        <span class="l1" style="display:block;margin-bottom:.7rem;">06 · The Residences</span>
+        <h2 class="d h3" data-split="">Two homes, rooted or risen.</h2>
+      </div>
+      <p class="l1" data-fade="">The same idea, lived two ways.</p>
+    </div>
+
+    <div class="res-duo" id="res-duo">
+      <article class="villa-card earth-card" data-villa="earth" data-cursor="View">
+        <div class="villa-media">
+          <img class="cover" src="images/earth.jpg" alt="An Earth Villa entrance with a timber door, planted steps and a private garden edge">
+          <span class="villa-tag l1">01 · Ground + First</span>
+        </div>
+        <div class="villa-body">
+          <div>
+            <h3 class="d h3" style="margin-bottom:.8rem;">Earth Villa</h3>
+            <p class="p1">A 3 BHK duplex with its own threshold on the ground. A private garden and deck open straight onto the shared landscape, with two covered car parks below.</p>
+          </div>
+          <dl class="villa-specs">
+            <div><dt>Bedrooms</dt><dd>3</dd></div>
+            <div><dt>Floors</dt><dd>Ground + First</dd></div>
+            <div><dt>Super built-up area</dt><dd>3,055 – 3,299 sq ft</dd></div>
+          </dl>
+          <div>
+            <button type="button" class="pill l1" data-open="earth">Explore Earth Villa</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="villa-card sky-card on-dark" data-villa="sky" data-cursor="View">
+        <div class="villa-media">
+          <img class="cover" src="images/sky.jpg" alt="A Sky Villa with its gabled roof, balconies and terrace above the Earth homes">
+          <span class="villa-tag l1">02 · Second to Terrace</span>
+        </div>
+        <div class="villa-body">
+          <div>
+            <h3 class="d h3" style="margin-bottom:.8rem;">Sky Villa</h3>
+            <p class="p1">A 4 BHK triplex across the upper floors. Balconies on every level and a private sky terrace, with views over the neighbourhood and two covered car parks below.</p>
+          </div>
+          <dl class="villa-specs">
+            <div><dt>Bedrooms</dt><dd>4</dd></div>
+            <div><dt>Floors</dt><dd>Second to Terrace</dd></div>
+            <div><dt>Super built-up area</dt><dd>4,391 – 4,865 sq ft</dd></div>
+          </dl>
+          <div>
+            <button type="button" class="pill l1" data-open="sky">Explore Sky Villa</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="res-summary">
+      <p class="l1">Forty Earth Villas. Forty Sky Villas.<br>100% Vastu, every home, every facing.</p>
+      <h3 class="d h4" data-split="">Residences range from 3,055 to 4,865 sq ft, each with its own front door, two covered car parks and a private garden or sky terrace</h3>
+      <div class="price" data-fade=""><b><span class="rs-sym">₹</span>3 Crore onwards</b></div>
+    </div>
+  </section>
+
+  <!-- ============ 7. Amenities — Pinned Layered Deck ============ -->
+  <section class="amen-sec on-dark" id="amenities" data-ui="light" data-chap="07" aria-label="Amenities">
+    <div class="amen-pin">
+      <div class="amen-deck">
+        <article class="amen-slide">
+          <img class="cover" src="images/club.jpg" alt="The standalone clubhouse with its folded canopy at the entrance">
+          <div class="amen-slide-content">
+            <span class="l1 amen-kicker">01 · Clubhouse</span>
+            <h3 class="d h3">8,070 sq ft, standalone. Roughly 100 sq ft of clubhouse for every family</h3>
+          </div>
+        </article>
+        <article class="amen-slide">
+          <img class="cover" src="images/lawn.jpg" alt="The central courtyard lawn from above">
+          <div class="amen-slide-content">
+            <span class="l1 amen-kicker">02 · Central courtyard</span>
+            <h3 class="d h3">The garden at the centre holds the in-between hours</h3>
+          </div>
+        </article>
+        <article class="amen-slide">
+          <img class="cover" src="images/pergola.jpg" alt="A pergola walkway running along the homes">
+          <div class="amen-slide-content">
+            <span class="l1 amen-kicker">03 · Walkable end to end</span>
+            <h3 class="d h3">A curated world, not landscaping squeezed between buildings</h3>
+          </div>
+        </article>
+        <article class="amen-slide">
+          <img class="cover" src="images/wing.jpg" alt="A wing of homes facing the open green">
+          <div class="amen-slide-content">
+            <span class="l1 amen-kicker">04 · Sports courts</span>
+            <h3 class="d h3">Padel, pickleball, tennis, badminton and net cricket, with indoor and outdoor gyms</h3>
+          </div>
+        </article>
+        <article class="amen-slide">
+          <img class="cover" src="images/gable.jpg" alt="Homes facing the landscaped edge of the site">
+          <div class="amen-slide-content">
+            <span class="l1 amen-kicker">05 · Waterfront park</span>
+            <h3 class="d h3">1,832 m² on a natural water channel, where evenings gather at the water’s edge</h3>
+          </div>
+        </article>
+      </div>
+
+      <div class="amen-hud l1">
+        <span>15+ thoughtful amenities · 10+ sports facilities</span>
+        <div class="amen-pills" role="group" aria-label="Amenity jump links">
+          <button type="button" class="on" data-amen-jump="0">Clubhouse</button>
+          <button type="button" data-amen-jump="1">Central courtyard</button>
+          <button type="button" data-amen-jump="2">Walkable end to end</button>
+          <button type="button" data-amen-jump="3">Sports courts</button>
+          <button type="button" data-amen-jump="4">Waterfront park</button>
+        </div>
+        <span id="amen-count">01 / 05</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. The Ground to Live On + Render Gallery & Filmstrip ============ -->
+  <section class="live-sec" data-ui="dark" data-chap="08" aria-label="The ground to live on">
+    <div class="live-split">
+      <div class="live-story">
+        <h2 class="d h1" data-split="">The ground to<span class="sc">Live on</span></h2>
+        <h3 class="d h4" data-split="">Every inch of this ground was designed on purpose</h3>
+        <p class="p1" data-fade="">Mornings begin with a walk, not a commute past traffic. The garden at the centre holds the in-between hours. Evenings gather at the water’s edge. Homes face each other across a shared green, so the architecture itself creates the reasons to meet.</p>
+        <a class="round l1" href="#masterplan" data-cursor="Plan"><span>View the masterplan</span></a>
+      </div>
+
+      <div class="live-plum-card">
+        <figure>
+          <img class="cover" src="images/door-tall.jpg" alt="A timber front door set between planted beds at ground level">
+        </figure>
+        <div class="bullets" data-fade="">
+          <p class="l1" style="color:var(--gold)">Outdoor life, designed in</p>
+          <ul class="l1 reg">
+            <li>Earth: private garden and deck</li>
+            <li>Sky: balconies and sky terrace</li>
+            <li>Solid neighbour walls. Openings face landscape and sky</li>
+            <li>Cars move directly into the basement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="gal-wrap" id="gallery">
+      <div class="gal-top">
+        <span class="l1">Artist’s impressions</span>
+        <div class="arrows">
+          <button type="button" id="galp" aria-label="Previous image">
+            <svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"></path></svg>
+          </button>
+          <span class="l1" id="galn" style="font-variant-numeric:tabular-nums">01 / 06</span>
+          <button type="button" id="galx" aria-label="Next image">
+            <svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gal-stage" id="gal-stage" tabindex="0" aria-label="Render gallery" data-cursor="Next">
+        <img class="cover on" src="images/entry.jpg" alt="Two Earth Villa front doors side by side under a deep balcony">
+        <img class="cover" src="images/home.jpg" alt="A pair of homes under one white gable" loading="lazy">
+        <img class="cover" src="images/stack.jpg" alt="Sky homes stacked over Earth homes, seen straight on" loading="lazy">
+        <img class="cover" src="images/corner.jpg" alt="Corner balconies and pergolas catching evening light" loading="lazy">
+        <img class="cover" src="images/garden-tall.jpg" alt="The lawn running up to the homes on the eastern arm" loading="lazy">
+        <img class="cover" src="images/neighbours.jpg" alt="Two neighbours talking on the walk outside their homes" loading="lazy">
+      </div>
+
+      <div class="gal-strip" role="tablist" aria-label="Select render">
+        <button type="button" class="gal-thumb on" data-thumb="0" aria-label="Render 1"><img class="cover" src="images/entry.jpg" alt=""></button>
+        <button type="button" class="gal-thumb" data-thumb="1" aria-label="Render 2"><img class="cover" src="images/home.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="gal-thumb" data-thumb="2" aria-label="Render 3"><img class="cover" src="images/stack.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="gal-thumb" data-thumb="3" aria-label="Render 4"><img class="cover" src="images/corner.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="gal-thumb" data-thumb="4" aria-label="Render 5"><img class="cover" src="images/garden-tall.jpg" alt="" loading="lazy"></button>
+        <button type="button" class="gal-thumb" data-thumb="5" aria-label="Render 6"><img class="cover" src="images/neighbours.jpg" alt="" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. Masterplan Interactive Drafting Board ============ -->
+  <section class="mp-sec" id="masterplan" data-ui="dark" data-chap="09" aria-label="Masterplan">
+    <div class="mp-head">
+      <div>
+        <p class="l1" style="margin-bottom:.7rem;">Masterplan</p>
+        <h2 class="d h4" data-split="">Every home faces the same garden, never a boundary wall</h2>
+      </div>
+      <p class="p1" data-fade="">Three wings. A long south-facing block and two diagonal arms rising northeast, arranged so every home looks in toward the same shared green. The open apex faces the water channel and the park, drawing light and breeze into the courtyard.</p>
+    </div>
+
+    <div class="mp-board">
+      <div class="mp-canvas-wrap" id="mp-canvas" data-fade="">
+        <img src="images/masterplan.jpg" alt="Masterplan of Paradise: three wings of homes around a central courtyard, with the vehicle ramp and road on the west and the clubhouse at the north-west corner" loading="lazy">
+        <button type="button" class="pill l1 mp-zoom-btn" id="mp-zoom">Zoom plan +</button>
+      </div>
+      <ol class="mp-legend l1 reg" data-fade="">
+        <li>Road</li>
+        <li>Vehicle ramp</li>
+        <li>Central courtyard</li>
+        <li>Walkway</li>
+        <li>West facing residences</li>
+        <li>North facing residences</li>
+        <li>East facing residences</li>
+        <li>Eastern edge</li>
+        <li>Clubhouse</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 10. On Site Construction Progress ============ -->
+  <section class="site-sec on-dark" id="on-site" data-ui="light" data-chap="10" aria-label="On site">
+    <div class="site-in">
+      <div class="site-head">
+        <div>
+          <span class="l1" style="display:block;margin-bottom:.9rem;color:var(--gold);">On site · December 2026</span>
+          <h2 class="d h3" data-split="">The ground is taking shape</h2>
+        </div>
+        <p class="p1" data-fade="">Work is under way at Kaggalipura. The basement level has been excavated and column footings are being cast along the first wing, with the groves that border the site left standing.</p>
+      </div>
+
+      <div class="site-vid" data-fade="">
+        <img class="cover video-fallback" src="images/site-poster.jpg" alt="" aria-hidden="true">
+        <video class="cover" muted="" loop="" playsinline="" preload="none" poster="images/site-poster.jpg" data-d="media/site-1080.mp4" data-m="media/site-720.mp4" aria-label="Drone footage looking straight down on the Paradise site: rows of column footings along one edge, with neighbouring homes and palm groves around it"></video>
+        <span class="tag l1">Drone footage, 5 December 2026</span>
+      </div>
+
+      <div class="site-stills">
+        <figure class="still-odd"><img class="cover" src="images/site-1.jpg" alt="Column footings and rebar cages inside the excavated basement, with an areca grove behind the site hoarding" loading="lazy"></figure>
+        <figure class="still-even"><img class="cover" src="images/site-2.jpg" alt="An excavator, a tractor and a concrete mixer working beside rows of footings" loading="lazy"></figure>
+        <figure class="still-odd"><img class="cover" src="images/site-3.jpg" alt="The edge of the site from above, with a concrete mixer, stacked rebar and coconut palms" loading="lazy"></figure>
+        <figure class="still-even"><img class="cover" src="images/site-4.jpg" alt="The whole site from directly above, showing the grid of footings along one side" loading="lazy"></figure>
+      </div>
+
+      <p class="site-note">Photographs and footage show construction progress on the date stated and are updated periodically.</p>
+    </div>
+  </section>
+
+  <!-- ============ 11. Architecture — Pinned Split-Door Reveal ============ -->
+  <section class="arch-sec" data-ui="dark" data-chap="11" aria-label="Architecture">
+    <div class="arch-pin">
+      <div class="arch-photo">
+        <img class="cover" src="images/facade.jpg" alt="The long facade of Paradise: white frames, timber doors and planted balconies">
+      </div>
+      <div class="arch-door l" aria-hidden="true"><span class="l1 door-tag">11 ·</span></div>
+      <div class="arch-door r" aria-hidden="true"><span class="l1 door-tag">Architecture</span></div>
+      <h2 class="d arch-word">Architecture</h2>
+      <div class="arch-shade"></div>
+      <div class="arch-caption">
+        <p class="d h4">Fair-faced concrete, timber and glass, left to speak plainly for themselves</p>
+        <p class="l1">Nothing borrowed · <span class="reg">Two whole houses in the space of one, each with its own threshold and its own horizon</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12. Figures 2x2 Architectural Grid ============ -->
+  <section class="fig-sec" data-ui="dark" data-chap="12" aria-label="The figures this project stands on">
+    <div class="fig-head">
+      <div>
+        <span class="l1" style="display:block;margin-bottom:.6rem;color:var(--gold);">12 · By the numbers</span>
+        <h2 class="d h4" data-split="">The figures this project stands on</h2>
+      </div>
+      <span class="fig-head-rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="fig-grid">
+      <div class="fig-cell" data-fill="1">
+        <span class="fig-wm d" aria-hidden="true">01</span>
+        <div class="num-row">
+          <h3 class="d h2"><b class="fig-n" data-count="4">4</b> Acres<sup>1</sup></h3>
+          <span class="l1 idx">01</span>
+        </div>
+        <div class="fig-foot">
+          <p class="l1 reg">The entire ground plane, car-free. About 2.4 acres of open ground.</p>
+          <span class="fig-meter" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+
+      <div class="fig-cell" data-fill="1">
+        <span class="fig-wm d" aria-hidden="true">02</span>
+        <div class="num-row">
+          <h3 class="d h2"><b class="fig-n" data-count="80">80</b> Homes<sup>2</sup></h3>
+          <span class="l1 idx">02</span>
+        </div>
+        <div class="fig-foot">
+          <p class="l1 reg">Forty Earth Villas and forty Sky Villas. And no more, ever.</p>
+          <span class="fig-meter" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+
+      <div class="fig-cell" data-fill="0.6">
+        <span class="fig-wm d" aria-hidden="true">03</span>
+        <div class="num-row">
+          <h3 class="d h2"><b class="fig-n" data-count="60" data-suf="%">60%</b> Open<sup>3</sup></h3>
+          <span class="l1 idx">03</span>
+        </div>
+        <div class="fig-foot">
+          <p class="l1 reg">Open space across the site, with a 1,832 m² waterfront park.</p>
+          <span class="fig-meter" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+
+      <div class="fig-cell" data-fill="1">
+        <span class="fig-wm d" aria-hidden="true">04</span>
+        <div class="num-row">
+          <h3 class="d h2"><b class="fig-n" data-count="100" data-suf="%">100%</b> Vastu<sup>4</sup></h3>
+          <span class="l1 idx">04</span>
+        </div>
+        <div class="fig-foot">
+          <p class="l1 reg">Every home, every facing.</p>
+          <span class="fig-meter" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Closing CTA + Footer ============ -->
+  <section class="cta-sec on-dark" data-ui="light" data-chap="12">
+    <img class="cover" src="images/figures.jpg" alt="Paradise from the air: three wings of homes around the central lawn" loading="lazy">
+    <div class="cta-inner">
+      <h2 class="d h1 ctr" data-split="">One ground Eighty homes</h2>
+      <span class="c1"><span class="rs-sym">₹</span>3 Crore onwards</span>
+      <a class="round l1 on-dark" href="#residences" style="margin-top:1.5rem" data-cursor="Select"><span>View the residences</span></a>
+    </div>
+  </section>
+
+  <footer class="foot-sec on-dark" data-ui="light" data-chap="12">
+    <div class="foot-top">
+      <p class="d big" data-split="">Come, walk the ground</p>
+    </div>
+
+    <div class="foot-grid">
+      <!-- Left: Logo & Site Address -->
+      <div class="foot-brand" data-fade="">
+        <a class="foot-logo" href="#top" aria-label="Paradise, back to top">
+          <span class="brand-crest">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+              <defs><path id="foot-ringp" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"></path></defs>
+              <text><textPath href="#foot-ringp" textLength="252">Paradise · Kaggalipura · Bengaluru ·</textPath></text>
+            </svg>
+            <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M5 17 16 6l11 11"></path>
+              <path d="M5 22h22"></path>
+              <path d="M10 27h12"></path>
+              <circle cx="16" cy="15.5" r="1.4"></circle>
+            </svg>
+          </span>
+          <span class="foot-logo-txt">
+            <b class="d">Paradise</b>
+            <span class="l1 reg">Kaggalipura · Bengaluru</span>
+          </span>
+        </a>
+
+        <div class="foot-addr">
+          <span class="l1 foot-label">The site</span>
+          <p class="p1">Kaggalipura, Kanakapura Road<br>Bengaluru, Karnataka</p>
+        </div>
+      </div>
+
+      <!-- Middle: Navigation Links -->
+      <nav class="foot-nav" aria-label="Footer navigation" data-fade="">
+        <span class="l1 foot-label">Explore</span>
+        <ul>
+          <li><a class="lnk l1 reg" href="#top">Home</a></li>
+          <li><a class="lnk l1 reg" href="#reasons">About</a></li>
+          <li><a class="lnk l1 reg" href="#location">Location</a></li>
+          <li><a class="lnk l1 reg" href="#residences">Residences</a></li>
+          <li><a class="lnk l1 reg" href="#amenities">Amenities</a></li>
+          <li><a class="lnk l1 reg" href="#masterplan">Masterplan</a></li>
+          <li><a class="lnk l1 reg" href="#on-site">On site</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right: Enquiry Form -->
+      <div class="foot-form-box" data-fade="">
+        <span class="l1 foot-label">Enquire · Private walkthrough</span>
+        <form class="foot-form" id="foot-form">
+          <div class="form-row-2">
+            <label class="field">
+              <span class="l1">Name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Your full name">
+            </label>
+            <label class="field">
+              <span class="l1">Mobile number</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="+91 98000 00000">
+            </label>
+          </div>
+          <label class="field">
+            <span class="l1">Email</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label class="field">
+            <span class="l1">Message <span class="opt">(optional)</span></span>
+            <textarea name="message" rows="2" placeholder="Earth Villa, Sky Villa or private site visit"></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="pill l1">Send enquiry</button>
+          </div>
+        </form>
+        <div class="foot-thanks" id="foot-thanks" hidden="">
+          <p class="d h5">Thank you</p>
+          <p class="p1">Your enquiry for Paradise Kaggalipura has been received. Our team will reach out shortly.</p>
+          <button type="button" class="pill l1" id="foot-reset">Send another enquiry</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-row">
+      <p><b class="l1">Paradise. Bespoke private residences by Elegant Builders.</b><br>Images are artist’s impressions. Areas, amenities, distances and specifications are indicative and may change. Pricing is confirmed at the time of enquiry.</p>
+      <a class="lnk l1" href="#top">To top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ Residence Detail Panel ============ -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" hidden="">
+    <div class="sheet-bg" data-close=""></div>
+    <div class="sheet-in" data-lenis-prevent="">
+      <div class="sheet-top">
+        <span class="l1">Residence details</span>
+        <button type="button" class="pill l1" data-close="">Close</button>
+      </div>
+      <h2 class="d h3" id="sheet-h"></h2>
+      <p class="p1" id="sheet-p"></p>
+      <dl class="facts" id="sheet-f"></dl>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Area, sq ft</th>
+              <th scope="col">West facing</th>
+              <th scope="col">North facing</th>
+              <th scope="col">East facing</th>
+            </tr>
+          </thead>
+          <tbody id="sheet-t"></tbody>
+        </table>
+      </div>
+      <div class="price"><b><span class="rs-sym">₹</span>3 Crore onwards</b></div>
+      <p style="font-size:.7rem;opacity:.65;max-width:32rem">Carpet area as per RERA. Total carpet area includes balconies and half of the garden or terrace garden area. Areas are indicative and subject to final approvals.</p>
+    </div>
+  </div>
+
+  <!-- ============ Bottom-Right Circular Enquire Icon Button ============ -->
+  <button type="button" class="enquire-fab" id="enquire-btn" aria-haspopup="dialog" aria-controls="enquire-modal" aria-label="Enquire now">
+    <span class="fab-tip l1" aria-hidden="true">Enquire now</span>
+    <svg class="fab-ico" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5.5h16v10.5H8.5L4 20V5.5Z"></path>
+      <path d="M8 10h8"></path>
+      <path d="M8 13h5"></path>
+    </svg>
+  </button>
+
+  <!-- ============ Editorial Split Enquiry Modal ============ -->
+  <div class="enq-modal" id="enquire-modal" role="dialog" aria-modal="true" aria-labelledby="enq-title" hidden="">
+    <div class="enq-bg" data-enq-close=""></div>
+    <div class="enq-card" data-lenis-prevent="">
+      <aside class="enq-aside">
+        <img class="cover" src="images/door-tall.jpg" alt="" aria-hidden="true">
+        <div class="enq-aside-in">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M5 17 16 6l11 11"></path>
+            <path d="M5 22h22"></path>
+            <path d="M10 27h12"></path>
+            <circle cx="16" cy="15.5" r="1.4"></circle>
+          </svg>
+          <div class="enq-aside-copy">
+            <span class="sc enq-sc">Private walkthrough</span>
+            <p class="d h3">Paradise</p>
+            <p class="l1 reg">Kaggalipura · Kanakapura Road<br>Bengaluru</p>
+          </div>
+          <div class="enq-aside-meta l1 reg">
+            <span>80 private residences</span>
+            <span>4 acres car-free ground</span>
+            <span>₹3 Crore onwards</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="enq-main">
+        <div class="enq-head enq-anim">
+          <div>
+            <span class="l1 enq-eyebrow">01 · Request a callback</span>
+            <h2 class="d h4" id="enq-title">Enquire now</h2>
+          </div>
+          <button type="button" class="enq-close" data-enq-close="" aria-label="Close enquiry popup">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"></path></svg>
+          </button>
+        </div>
+
+        <form class="enq-form" id="enq-form">
+          <label class="enq-field enq-anim">
+            <span class="l1"><b class="fn">01</b> Name</span>
+            <span class="enq-underline">
+              <input type="text" name="name" required autocomplete="name" placeholder="Your full name">
+            </span>
+          </label>
+
+          <div class="enq-field enq-anim">
+            <span class="l1"><b class="fn">02</b> Mobile number</span>
+            <div class="phone-group">
+              <span class="enq-underline select-wrap">
+                <select name="countryCode" aria-label="Country code">
+                  <option value="+91" selected="">+91 IN</option>
+                  <option value="+1">+1 US/CA</option>
+                  <option value="+44">+44 UK</option>
+                  <option value="+971">+971 UAE</option>
+                  <option value="+65">+65 SG</option>
+                  <option value="+61">+61 AU</option>
+                  <option value="+49">+49 DE</option>
+                  <option value="+33">+33 FR</option>
+                  <option value="+41">+41 CH</option>
+                  <option value="+81">+81 JP</option>
+                  <option value="+60">+60 MY</option>
+                  <option value="+966">+966 SA</option>
+                  <option value="+974">+974 QA</option>
+                </select>
+              </span>
+              <span class="enq-underline">
+                <input type="tel" name="phone" required autocomplete="tel-national" placeholder="98000 00000">
+              </span>
+            </div>
+          </div>
+
+          <label class="enq-field enq-anim">
+            <span class="l1"><b class="fn">03</b> Email</span>
+            <span class="enq-underline">
+              <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+            </span>
+          </label>
+
+          <label class="enq-field enq-anim">
+            <span class="l1"><b class="fn">04</b> Message <span class="opt">(optional)</span></span>
+            <span class="enq-underline">
+              <textarea name="message" rows="2" placeholder="Earth Villa, Sky Villa or preferred callback time"></textarea>
+            </span>
+          </label>
+
+          <div class="enq-actions enq-anim">
+            <button type="submit" class="btn-arch l1">
+              <span>Send enquiry</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="enq-thanks" id="enq-thanks" hidden="">
+          <span class="l1 enq-eyebrow">Confirmed</span>
+          <p class="d h3">Thank you</p>
+          <p class="p1">Your enquiry for Paradise Kaggalipura has been noted. Our residential advisor will connect with you shortly.</p>
+          <div class="enq-thanks-actions">
+            <button type="button" class="pill l1" id="enq-reset">Send another</button>
+            <button type="button" class="pill l1" data-enq-close="">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/lenis.min.js"></script>
+  <script defer src="js/gsap.min.js"></script>
+  <script defer src="js/ScrollTrigger.min.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
