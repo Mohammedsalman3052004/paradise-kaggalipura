@@ -296,7 +296,7 @@
       scrollTrigger: { trigger: heroW, start: 'top top', end: 'bottom bottom', scrub: true }
     });
     tl.fromTo([heroAimg, heroBimg], { scale: 1.14 }, { scale: 1, duration: 1 }, 0)
-      .fromTo(heroB, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.34)
+      .fromTo(heroB, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.3, ease: 'power1.inOut' }, 0.3)
       .fromTo(heroCopy, { y: 0 }, { y: '-46vh', duration: 1 }, 0)
       .fromTo(heroCopy, { opacity: 1 }, { opacity: 0, duration: 0.29 }, 0)
       .fromTo(sideSpans[0], { x: 0 }, { x: '-14vw', duration: 0.4 }, 0.12)
@@ -319,65 +319,77 @@
     const pre = $('.pre'), prn = $('#prn'), preW = $('.pre-word'), preS = $('.pre .sc'), preM = $('.pre .mark'), preF = $('.pre-foot');
     if (reduce) { forceReady(); prn.textContent = '100'; return; }
 
-    const A0 = mobile ? 'inset(100% 16% 0% 16% round 50vw 50vw 0vw 0vw)' : 'inset(100% 36% 0% 36% round 50vw 50vw 0vw 0vw)';
-    const A1 = mobile ? 'inset(26% 16% 0% 16% round 50vw 50vw 0vw 0vw)' : 'inset(20% 36% 0% 36% round 50vw 50vw 0vw 0vw)';
-    const FULL = 'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)';
+    const A0 = mobile ? 'inset(38% 12% 38% 12% round 16px)' : 'inset(40% 26% 40% 26% round 20px)';
+    const FULL = 'inset(0% 0% 0% 0% round 0px)';
 
-    const preChars = SplitText.create(preW, { type: 'chars', mask: 'chars' }).chars;
-    heroChars = SplitText.create(heroWord, { type: 'chars', mask: 'chars' }).chars;
-    const strokes = $$('path,circle', preM);
-    strokes.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
-
-    gsap.set(preChars, { yPercent: 115 });
-    gsap.set(preS, { clipPath: SC0 });
-    gsap.set(heroChars, { yPercent: 115 });
+    gsap.set([preW, preS, preF, preM], { opacity: 0 });
     gsap.set(heroS, { clipPath: SC0 });
     gsap.set(sideSpans, { yPercent: 115 });
     gsap.set(heroFoot, { opacity: 0 });
     gsap.set(heroMedia, { clipPath: A0 });
-    gsap.set([heroAimg, heroBimg], { scale: 1.42 });
+    gsap.set([heroAimg, heroBimg], { scale: 1.28 });
     stopScroll(); window.scrollTo(0, 0);
 
-    const prog = { v: 0 };
-    const tl = gsap.timeline({
-      onComplete: () => {
-        forceReady();
-        gsap.set(heroMedia, { clearProps: 'clipPath' });
-        startScroll();
-        initHeroScroll();
-        ScrollTrigger.refresh();
-      }
+    const readyFonts = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]) : Promise.resolve();
+    readyFonts.then(() => {
+      const preChars = SplitText.create(preW, { type: 'chars', mask: 'chars' }).chars;
+      heroChars = SplitText.create(heroWord, { type: 'chars', mask: 'chars' }).chars;
+      const strokes = $$('path,circle', preM);
+      strokes.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+
+      gsap.set(preChars, { yPercent: 115 });
+      gsap.set(preS, { clipPath: SC0 });
+      gsap.set([preW, preS, preF, preM], { opacity: 1 });
+      gsap.set(heroChars, { yPercent: 115 });
+
+      const prog = { v: 0 };
+      const tl = gsap.timeline({
+        onComplete: () => {
+          forceReady();
+          gsap.set(heroMedia, { clearProps: 'clipPath' });
+          startScroll();
+          initHeroScroll();
+          ScrollTrigger.refresh();
+        }
+      });
+      tl.to(strokes, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', stagger: 0.08 }, 0)
+        .to(preChars, { yPercent: 0, duration: 0.95, ease: 'expo.out', stagger: 0.035 }, 0.15)
+        .to(preS, { clipPath: SC1, duration: 1.0, ease: 'power2.inOut' }, 0.45)
+        .to(prog, { v: 1, duration: 1.45, ease: 'power2.inOut', onUpdate: () => { prn.textContent = pad(Math.round(prog.v * 100)); } }, 0)
+        .addLabel('open', 1.45)
+        .to(preChars, { yPercent: -115, duration: 0.55, ease: 'power3.in', stagger: 0.02 }, 'open')
+        .to([preS, preF, preM], { opacity: 0, duration: 0.45, ease: 'power2.out' }, 'open')
+        .to(pre, { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 'open+=0.2')
+        .fromTo(heroMedia, { clipPath: A0 }, { clipPath: FULL, duration: 1.35, ease: 'power3.inOut' }, 'open+=0.2')
+        .fromTo(heroAimg, { scale: 1.28 }, { scale: 1.14, duration: 1.35, ease: 'power3.inOut' }, 'open+=0.2')
+        .to(heroBimg, { scale: 1.14, duration: 0.01 }, 'open+=0.2')
+        .call(() => root.classList.add('ready'), null, 'open+=0.7')
+        .to(heroChars, { yPercent: 0, duration: 1.25, ease: 'expo.out', stagger: 0.045 }, 'open+=0.75')
+        .to(heroS, { clipPath: SC1, duration: 1.15, ease: 'power2.inOut' }, 'open+=1.05')
+        .to(sideSpans, { yPercent: 0, duration: 1.05, ease: 'expo.out', stagger: 0.12 }, 'open+=1.1')
+        .to(heroFoot, { opacity: 1, duration: 0.85, ease: 'power2.out' }, 'open+=1.3');
     });
-    tl.to(strokes, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: 0.12 }, 0)
-      .to(preChars, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.05 }, 0.25)
-      .to(preS, { clipPath: SC1, duration: 1.4, ease: 'power2.inOut' }, 0.8)
-      .to(prog, { v: 1, duration: 2.6, ease: 'power2.inOut', onUpdate: () => { prn.textContent = pad(Math.round(prog.v * 100)); } }, 0)
-      .to(heroMedia, { clipPath: A1, duration: 2.6, ease: 'power2.inOut' }, 0)
-      .to(heroAimg, { scale: 1.26, duration: 2.6, ease: 'power2.inOut' }, 0)
-      .addLabel('open', 3.1)
-      .to(preChars, { yPercent: -115, duration: 0.8, ease: 'power3.in', stagger: 0.03 }, 'open-=0.1')
-      .to([preS, preF, preM], { opacity: 0, duration: 0.6, ease: 'power2.out' }, 'open-=0.1')
-      .to(heroMedia, { clipPath: FULL, duration: 1.8, ease: 'io' }, 'open')
-      .to(heroAimg, { scale: 1.14, duration: 1.8, ease: 'io' }, 'open')
-      .to(heroBimg, { scale: 1.14, duration: 0.01 }, 'open')
-      .call(() => root.classList.add('ready'), null, 'open+=0.4')
-      .to(heroChars, { yPercent: 0, duration: 1.6, ease: 'expo.out', stagger: 0.055 }, 'open+=0.95')
-      .to(heroS, { clipPath: SC1, duration: 1.5, ease: 'power2.inOut' }, 'open+=1.4')
-      .to(sideSpans, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.14 }, 'open+=1.5')
-      .to(heroFoot, { opacity: 1, duration: 1, ease: 'power2.out' }, 'open+=1.8');
   }
 
   /* ========================================================= 5. three reasons */
   function initReasons() {
     const rs = $('#rs'), wrap = $('#rs-w');
-    const titles = $$('.rs-titles h3', rs), imgs = $$('.rs-imgs img', rs), txts = $$('.rs-txt p', rs), bar = $('.bar i', rs);
+    const pills = $$('.rs-pills button', rs), titles = $$('.rs-titles h3', rs), imgs = $$('.rs-imgs img', rs), txts = $$('.rs-txt p', rs), bar = $('.bar i', rs);
     const tw = titles.map(splitWords), n = titles.length;
     tw.forEach((w, i) => gsap.set(w, { yPercent: i ? 115 : 0 }));
     gsap.set(bar, { scaleX: 1 / n, transformOrigin: 'left' });
     gsap.set(imgs[0], { zIndex: 1 });
     let z = 1;
 
+    if (!reduce) {
+      gsap.fromTo('.dome-shape textPath', { attr: { startOffset: '44%' } }, {
+        attr: { startOffset: '50%' }, ease: 'none',
+        scrollTrigger: { trigger: '.dome', start: 'top bottom', end: 'center center', scrub: true }
+      });
+    }
+
     const step = Stepper(n, (i, prev, d) => {
+      pills.forEach((p, k) => { p.classList.toggle('on', k === i); p.setAttribute('aria-selected', k === i); });
       titles.forEach((t, k) => t.classList.toggle('on', k === i));
       gsap.to(tw[prev], { yPercent: -115 * d, duration: 0.75 * D, ease: 'power3.in', stagger: 0.03, overwrite: true });
       gsap.fromTo(tw[i], { yPercent: 115 * d }, { yPercent: 0, duration: 1.3 * D, ease: 'expo.out', stagger: 0.05, delay: 0.4 * D, overwrite: true });
@@ -406,6 +418,10 @@
     }
     $('[data-prev]', rs).addEventListener('click', () => nav(-1));
     $('[data-next]', rs).addEventListener('click', () => nav(1));
+    pills.forEach((p, i) => p.addEventListener('click', () => {
+      if (reduce) { step.go(i, i >= step.cur ? 1 : -1); return; }
+      go(stepY(i), 1.3);
+    }));
   }
 
   /* ============================================== 5b. location (horizontal) */
@@ -486,7 +502,7 @@
     gsap.fromTo($('[data-script]', pp), { clipPath: SC0 }, { clipPath: SC1, duration: 1.5, ease: 'power2.inOut', delay: 0.55, scrollTrigger: inPanel(pp, 'left 70%') });
     gsap.from($('.hz-note', pp), { opacity: 0, duration: 1.4, scrollTrigger: inPanel(pp, 'left 20%') });
 
-    const rt = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: pp, containerAnimation: hzT, start: 'left 62%', end: 'left 4%', scrub: true } });
+    const rt = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: pp, containerAnimation: hzT, start: 'left 74%', end: 'left 2%', scrub: true } });
     rt.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1 }, 0);
     lis.forEach((li, i) => {
       const t = (i + 0.5) / lis.length, target = parseFloat(km[i].getAttribute('data-km')), dec = (String(target).split('.')[1] || '').length, o = { v: 0 };
@@ -575,7 +591,7 @@
   /* ============================================================ 7. amenities */
   function initAmenities() {
     const am = $('#amen'), wrap = am.parentElement;
-    const btns = $$('.amen-list button', am), imgs = $$('.amen-bg img', am), txt = $$('.amen-info .stack p', am), mark = $('.amen-mark', am);
+    const btns = $$('.amen-list button', am), imgs = $$('.amen-bg img', am), txt = $$('.amen-info .stack p', am), mark = $('.amen-mark', am), count = $('#amen-count');
     const tw = txt.map(splitWords), n = btns.length; let z = 1;
     tw.forEach((w, i) => gsap.set(w, { yPercent: i ? 115 : 0 }));
     gsap.set(imgs[0], { zIndex: 1 });
@@ -584,6 +600,7 @@
     const step = Stepper(n, (i, prev, d) => {
       btns.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
       txt.forEach((p, k) => p.classList.toggle('on', k === i));
+      if (count) count.textContent = pad(i + 1) + ' / ' + pad(n);
       gsap.set(imgs[i], { zIndex: ++z });
       gsap.fromTo(imgs[i], { opacity: 0, scale: 1.14 }, { opacity: 1, scale: 1, duration: 1.5 * D, ease: 'power2.out' });
       gsap.to(tw[prev], { yPercent: -115 * d, duration: 0.6 * D, ease: 'power3.in', stagger: 0.015, overwrite: true });
@@ -767,7 +784,7 @@
     gsap.set(word, { yPercent: -58 });
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: aw, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true }
+      scrollTrigger: { trigger: aw, start: 'top 60%', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true }
     });
     tl.fromTo(clip, { clipPath: c0 }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.588, ease: 'power1.inOut' }, 0)
       .fromTo(im, { scale: 1.25 }, { scale: 1, duration: 0.588, ease: 'power1.inOut' }, 0)
